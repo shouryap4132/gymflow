@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1115" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GymFlow" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>GymFlow</title>
+</head>
+<body>
+  <header class="app-header">
+    <h1>GymFlow</h1>
+    <button id="resetDayBtn" class="ghost-btn" title="Reset today's progress">Reset</button>
+  </header>
+
+  <nav class="day-tabs" id="dayTabs"></nav>
+
+  <main id="exerciseList" class="exercise-list"></main>
+
+  <!-- Sticky rest timer -->
+  <div class="rest-bar" id="restBar">
+    <div class="rest-info">
+      <span class="rest-label" id="restLabel">Rest Timer</span>
+      <span class="rest-time" id="restTime">00:00</span>
+    </div>
+    <div class="rest-controls">
+      <button class="rest-adjust" id="restMinus">−15</button>
+      <button class="rest-play" id="restToggle">Start</button>
+      <button class="rest-adjust" id="restPlus">+15</button>
+      <button class="rest-stop" id="restStop">✕</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
