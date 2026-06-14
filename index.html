@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f1115" />
+  <meta name="theme-color" content="#0b0c0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GymFlow" />
   <link rel="manifest" href="manifest.json" />
@@ -14,28 +15,78 @@
 </head>
 <body>
   <header class="app-header">
-    <h1>GymFlow</h1>
-    <button id="resetDayBtn" class="ghost-btn" title="Reset today's progress">Reset</button>
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">GymFlow</span>
+    </div>
+    <div class="header-right">
+      <span class="sync-pill" id="syncPill" title="Sync status">•</span>
+      <span class="today" id="todayLabel"></span>
+    </div>
   </header>
 
-  <nav class="day-tabs" id="dayTabs"></nav>
+  <!-- ===================== TRAIN VIEW ===================== -->
+  <section class="view" id="view-train">
+    <div class="day-tabs" id="dayTabs"></div>
 
-  <main id="exerciseList" class="exercise-list"></main>
+    <div class="summary-card" id="summaryCard">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="52" />
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="ring-center">
+          <span class="ring-pct" id="ringPct">0%</span>
+        </div>
+      </div>
+      <div class="summary-text">
+        <h2 id="summaryDay">—</h2>
+        <p id="summarySub" class="muted">0 of 0 sets done</p>
+        <button id="resetDayBtn" class="link-btn">Reset today</button>
+      </div>
+    </div>
+
+    <div class="exercise-list" id="exerciseList"></div>
+  </section>
+
+  <!-- ===================== STATS VIEW ===================== -->
+  <section class="view hidden" id="view-stats">
+    <h2 class="view-title">Progress</h2>
+    <div id="statsContent" class="stats-content">
+      <p class="muted empty-note">Log some sets to see your history here.</p>
+    </div>
+  </section>
 
   <!-- Sticky rest timer -->
-  <div class="rest-bar" id="restBar">
+  <div class="rest-bar hidden" id="restBar">
     <div class="rest-info">
-      <span class="rest-label" id="restLabel">Rest Timer</span>
-      <span class="rest-time" id="restTime">00:00</span>
+      <span class="rest-label" id="restLabel">Rest</span>
+      <span class="rest-time" id="restTime">0:00</span>
     </div>
     <div class="rest-controls">
       <button class="rest-adjust" id="restMinus">−15</button>
-      <button class="rest-play" id="restToggle">Start</button>
+      <button class="rest-play" id="restToggle">Pause</button>
       <button class="rest-adjust" id="restPlus">+15</button>
       <button class="rest-stop" id="restStop">✕</button>
     </div>
   </div>
 
+  <!-- Bottom nav -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-view="train">
+      <svg viewBox="0 0 24 24" class="nav-icon"><path d="M6.5 6.5l11 11M4 9l2-2m12 12l2-2M9 4l-2 2m12 12l-2 2M3.5 12.5l1-1m14 14l1-1"/></svg>
+      <span>Train</span>
+    </button>
+    <button class="nav-item" data-view="stats">
+      <svg viewBox="0 0 24 24" class="nav-icon"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
+      <span>Progress</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
